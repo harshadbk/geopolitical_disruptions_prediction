@@ -65,11 +65,22 @@ def build_explanation_bullets(risk_score: int, country: str, route: str) -> List
     ]
 
 
-def build_predictions(analysis: Dict[str, Any], seriousness: Dict[str, Any]) -> Dict[str, Any]:
+def build_predictions(analysis: Dict[str, Any], seriousness: Dict[str, Any], article_text: str = "") -> Dict[str, Any]:
+    text = (article_text or "").lower()
     base = max(50, min(95, analysis.get("risk_score", 60) + seriousness.get("seriousness_score", 0) // 5))
+
+    if any(term in text for term in ["india", "indian", "hormuz", "red sea", "sanction", "opec", "shipping", "crude", "refinery"]):
+        base = min(100, base + 8)
+
+    if any(term in text for term in ["hormuz", "red sea", "bab-el-mandeb", "maritime", "tanker"]):
+        base += 3
+
+    if "india" in text:
+        base += 4
+
     return {
         "supply_disruption_probability": min(100, base),
         "oil_price_probability": min(100, base + 3),
-        "shipping_delay_probability": min(100, base - 2),
-        "india_import_risk": min(100, base + 5),
+        "shipping_delay_probability": min(100, base + 1),
+        "india_import_risk": min(100, base + 6),
     }

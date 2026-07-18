@@ -46,7 +46,7 @@ async def run_pipeline() -> None:
             continue
         analysis = await llm_service.analyze_article(article)
         seriousness = generate_seriousness_score(article)
-        predictions = build_predictions(analysis, seriousness)
+        predictions = build_predictions(analysis, seriousness, article_text=" ".join([article.get("title", ""), article.get("description", ""), article.get("content", "")]))
         article["analysis"] = analysis
         article["seriousness"] = seriousness
         article["predictions"] = predictions

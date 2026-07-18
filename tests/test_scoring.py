@@ -1,7 +1,8 @@
 from app.services.scoring_service import (
-    generate_seriousness_score,
     build_executive_alert,
     build_explanation_bullets,
+    build_predictions,
+    generate_seriousness_score,
 )
 
 
@@ -25,3 +26,17 @@ def test_build_executive_alert_and_bullets():
     assert "High Risk" in alert
     assert len(bullets) == 3
     assert all(bullets)
+
+
+def test_build_predictions_boost_india_risk_for_hormuz_news():
+    analysis = {
+        "risk_score": 82,
+        "country": "Iran",
+        "affected_shipping_routes": ["Strait of Hormuz"],
+    }
+    seriousness = {"seriousness_score": 88, "confidence_score": 90, "reason": "sanctions"}
+
+    result = build_predictions(analysis, seriousness, article_text="India crude import concern near Hormuz")
+
+    assert result["india_import_risk"] >= 85
+    assert result["supply_disruption_probability"] >= 80

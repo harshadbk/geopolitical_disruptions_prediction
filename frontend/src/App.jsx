@@ -71,7 +71,7 @@ function App() {
                 <h3 style={{ margin: '6px 0' }}>{item.title}</h3>
                 <p style={{ color: '#d6e3f5', margin: '6px 0' }}>{item.description}</p>
                 <div style={{ fontSize: 13, color: '#8fd6c8' }}>
-                  Risk: {item.analysis?.risk_score ?? 0} • Confidence: {item.analysis?.confidence ?? 0}
+                  India risk: {item.predictions?.india_import_risk ?? 0}% • Supply disruption: {item.predictions?.supply_disruption_probability ?? 0}%
                 </div>
               </div>
             ))}

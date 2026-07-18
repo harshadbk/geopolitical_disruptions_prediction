@@ -66,7 +66,7 @@ async def _analyze_and_store(article: dict[str, Any]) -> dict[str, Any]:
     prepared = _prepare_article(article)
     analysis = await llm_service.analyze_article(prepared)
     seriousness = generate_seriousness_score(prepared)
-    predictions = build_predictions(analysis, seriousness)
+    predictions = build_predictions(analysis, seriousness, article_text=" ".join([prepared.get("title", ""), prepared.get("description", ""), prepared.get("content", "")]))
     prepared["analysis"] = analysis
     prepared["seriousness"] = seriousness
     prepared["predictions"] = predictions
@@ -159,7 +159,7 @@ async def analyze(article: ArticleIn) -> AnalysisResponse:
     prepared = _prepare_article(article.model_dump())
     analysis = await llm_service.analyze_article(prepared)
     seriousness = generate_seriousness_score(prepared)
-    predictions = build_predictions(analysis, seriousness)
+    predictions = build_predictions(analysis, seriousness, article_text=" ".join([prepared.get("title", ""), prepared.get("description", ""), prepared.get("content", "")]))
     return AnalysisResponse(**analysis, **predictions)
 
 
